@@ -17,7 +17,8 @@
 ```powershell
 python -m rescue_agent.tests.run_b_model_validation --tool-meta "工具目录快照的完整路径" --count 1 --report b_single_report.json
 python -m rescue_agent.tests.run_b_model_validation --tool-meta "工具目录快照的完整路径" --count 10 --report b_batch_report.json
+python -m rescue_agent.tests.run_b_model_validation --tool-meta "工具目录快照的完整路径" --count 10 --suite repeat --report b_repeat_report.json
 ```
 
-每次请求可能发生格式修复重试并产生费用。报告只记录解析和计划校验结果、耗时与错误类型。模型输出的语义仍需结合用户目标人工复核。
+默认批量使用 10 条固定算术任务，repeat 使用同一输入重复 10 次。每次请求可能发生格式修复重试并产生费用。报告只记录解析和计划校验结果、耗时与错误类型。模型输出的语义仍需结合用户目标人工复核。
 
