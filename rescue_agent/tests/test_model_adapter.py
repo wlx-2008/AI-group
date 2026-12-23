@@ -66,6 +66,15 @@ class RequestJsonTests(unittest.TestCase):
     def test_uses_shared_error(self):
         self.assertIs(model_adapter.ModelOutputError, ModelOutputError)
 
+    def test_nonstandard_json_is_repaired(self):
+        for invalid in ('{"x":NaN}', '{"x":Infinity}', '{"x":1e999}', '{"x":1,"x":2}'):
+            with self.subTest(invalid=invalid):
+                with patch.object(model_adapter, "_post_chat",
+                                  side_effect=[invalid, '{"x":1}']) as post:
+                    self.assertEqual(model_adapter.request_json(
+                        system_prompt="json", user_prompt="task"), {"x": 1})
+                    self.assertEqual(post.call_count, 2)
+
     def test_nonfinite_timeout_is_rejected_before_network(self):
         for timeout in ("nan", "inf", "-1", "0"):
             with self.subTest(timeout=timeout):
@@ -78,5 +87,6 @@ class RequestJsonTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
 
