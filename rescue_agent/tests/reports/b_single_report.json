@@ -1,0 +1,12 @@
+{
+  "test": "fixed",
+  "count": 1,
+  "results": [
+    {
+      "case": 1,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 6578
+    }
+  ]
+}
