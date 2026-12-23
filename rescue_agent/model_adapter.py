@@ -21,6 +21,26 @@ MAX_ATTEMPTS = 3
 MAX_INVALID_OUTPUT_CHARS = 4_000
 
 
+def _reject_constant(value: str) -> None:
+    raise ValueError(f"非法 JSON 数值：{value}")
+
+
+def _finite_float(value: str) -> float:
+    number = float(value)
+    if not math.isfinite(number):
+        raise ValueError("JSON 数值超出有限范围")
+    return number
+
+
+def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("JSON 包含重复字段")
+        result[key] = value
+    return result
+
+
 def _post_chat(
     *,
     system_prompt: str,
@@ -128,15 +148,17 @@ def request_json(*, system_prompt: str, user_prompt: str) -> dict[str, Any]:
             timeout_s=timeout_s,
         )
         try:
-            parsed = json.loads(raw_content)
-        except json.JSONDecodeError as exc:
+            parsed = json.loads(raw_content, parse_constant=_reject_constant, parse_float=_finite_float,
+                                object_pairs_hook=_unique_object)
+        except ValueError as exc:
             last_error = exc
             if attempt == MAX_ATTEMPTS:
                 break
             current_user_prompt = _repair_prompt(
                 user_prompt,
                 raw_content,
-                f"不是合法 JSON：{exc.msg}，位置 {exc.pos}",
+                (f"不是合法 JSON：{exc.msg}，位置 {exc.pos}"
+                 if isinstance(exc, json.JSONDecodeError) else str(exc)),
             )
             continue
 
@@ -158,4 +180,5 @@ def request_json(*, system_prompt: str, user_prompt: str) -> dict[str, Any]:
     elif last_error:
         reason += f"（{last_error}）"
     raise ModelOutputError(reason) from last_error
+
 
