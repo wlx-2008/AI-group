@@ -1,0 +1,66 @@
+{
+  "test": "repeat",
+  "count": 10,
+  "results": [
+    {
+      "case": 1,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5469
+    },
+    {
+      "case": 2,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5625
+    },
+    {
+      "case": 3,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5750
+    },
+    {
+      "case": 4,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5797
+    },
+    {
+      "case": 5,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5796
+    },
+    {
+      "case": 6,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5750
+    },
+    {
+      "case": 7,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5610
+    },
+    {
+      "case": 8,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5984
+    },
+    {
+      "case": 9,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 6031
+    },
+    {
+      "case": 10,
+      "json_object": true,
+      "valid_plan": true,
+      "elapsed_ms": 5641
+    }
+  ]
+}
