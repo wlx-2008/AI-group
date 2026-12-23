@@ -1,0 +1,64 @@
+{
+  "reports": {
+    "b_single_report.json": {
+      "count": 1,
+      "json_pass": 1,
+      "plan_pass": 1,
+      "tool_name_pass_at_least": 1,
+      "parameter_pass_at_least": 1,
+      "independent_tool_and_parameter_results": "未单独记录；通过完整静态校验的计划同时通过工具名和参数检查，其余记录无法归因",
+      "elapsed_ms": {
+        "count": 1,
+        "mean": 6578,
+        "min": 6578,
+        "max": 6578
+      },
+      "failure_reasons": {}
+    },
+    "b_batch_report.json": {
+      "count": 10,
+      "json_pass": 10,
+      "plan_pass": 10,
+      "tool_name_pass_at_least": 10,
+      "parameter_pass_at_least": 10,
+      "independent_tool_and_parameter_results": "未单独记录；通过完整静态校验的计划同时通过工具名和参数检查，其余记录无法归因",
+      "elapsed_ms": {
+        "count": 10,
+        "mean": 5703.1,
+        "min": 5484,
+        "max": 5921
+      },
+      "failure_reasons": {}
+    },
+    "b_repeat_report.json": {
+      "count": 10,
+      "json_pass": 10,
+      "plan_pass": 10,
+      "tool_name_pass_at_least": 10,
+      "parameter_pass_at_least": 10,
+      "independent_tool_and_parameter_results": "未单独记录；通过完整静态校验的计划同时通过工具名和参数检查，其余记录无法归因",
+      "elapsed_ms": {
+        "count": 10,
+        "mean": 5745.3,
+        "min": 5469,
+        "max": 6031
+      },
+      "failure_reasons": {}
+    }
+  },
+  "combined": {
+    "count": 21,
+    "json_pass": 21,
+    "plan_pass": 21,
+    "tool_name_pass_at_least": 21,
+    "parameter_pass_at_least": 21,
+    "independent_tool_and_parameter_results": "未单独记录；通过完整静态校验的计划同时通过工具名和参数检查，其余记录无法归因",
+    "elapsed_ms": {
+      "count": 21,
+      "mean": 5764.857142857143,
+      "min": 5469,
+      "max": 6578
+    },
+    "failure_reasons": {}
+  }
+}
